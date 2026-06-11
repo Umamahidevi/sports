@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply text-ghost font-body antialiased;
+    overflow-x: hidden;
+    background:
+      radial-gradient(1100px 760px at 10% -8%, rgba(255, 46, 99, 0.16), transparent 55%),
+      radial-gradient(1000px 720px at 96% 6%, rgba(45, 226, 230, 0.13), transparent 55%),
+      radial-gradient(900px 900px at 50% 112%, rgba(124, 58, 237, 0.2), transparent 55%),
+      linear-gradient(180deg, #0c0718 0%, #090614 45%, #06060f 100%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: #FF2E63;
+    color: #08070C;
+  }
+}
+
+@layer components {
+  .aurora-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .aurora {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .aurora-1 {
+    width: 44rem;
+    height: 44rem;
+    left: -10rem;
+    top: -8rem;
+    background: rgba(255, 46, 99, 0.3);
+    animation: drift1 24s ease-in-out infinite;
+  }
+  .aurora-2 {
+    width: 40rem;
+    height: 40rem;
+    right: -9rem;
+    top: 18%;
+    background: rgba(45, 226, 230, 0.24);
+    animation: drift2 28s ease-in-out infinite;
+  }
+  .aurora-3 {
+    width: 38rem;
+    height: 38rem;
+    left: 28%;
+    bottom: -12rem;
+    background: rgba(124, 58, 237, 0.3);
+    animation: drift3 32s ease-in-out infinite;
+  }
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-ultra text-magenta;
+  }
+  .gradient-text {
+    background: linear-gradient(110deg, #FF2E63 0%, #FFC857 45%, #2DE2E6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .clip-chevron {
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  }
+  .clip-tag {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 bg-accent-gradient px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-widest text-void transition-transform duration-300 hover:scale-[1.03] hover:shadow-glow;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 14px) 100%, 0 100%);
+  }
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 border border-line bg-white/[0.02] px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-widest text-ghost transition-all duration-300 hover:border-cyan hover:text-cyan;
+    clip-path: polygon(0 0, 100% 0, 100% 70%, calc(100% - 14px) 100%, 0 100%);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0C0B12;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#FF2E63, #2DE2E6);
+  border-radius: 99px;
+}
+
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8rem, 5rem) scale(1.15); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-7rem, 6rem) scale(1.1); }
+}
+@keyframes drift3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5rem, -6rem) scale(1.2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
